@@ -32,7 +32,7 @@ fn count_ids(ids: &[i64]) -> HashMap<i64, i64> {
 }
 
 fn day1(counts: &HashMap<i64, i64>) {
-    println!("Day 1 ! \n");
+    println!("Part 1 ! \n");
     let mut sorted: Vec<(&i64, &i64)> = counts.iter().collect();
     sorted.sort_by_key(|&(_, &value)| Reverse(value));
     let mut prod: i64 = 1;
@@ -44,7 +44,7 @@ fn day1(counts: &HashMap<i64, i64>) {
 }
 
 fn day2(counts: &HashMap<i64, i64>) {
-    println!("Day 2 ! \n");
+    println!("Part 2 ! \n");
     let mut sorted: Vec<(&i64, &i64)> = counts.iter().collect();
     sorted.sort_by_key(|&(_, &value)| value);
     let mut prod: i64 = 1;

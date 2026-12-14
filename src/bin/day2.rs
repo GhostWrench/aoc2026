@@ -11,7 +11,7 @@ fn read_program(path: &str) -> Vec<char> {
         .collect()
 }
 
-fn get_idx(c: &char) -> i64 {
+fn get_idx(c: char) -> i64 {
     match c {
         'r' => 0,
         'o' => 1,
@@ -23,7 +23,7 @@ fn get_idx(c: &char) -> i64 {
     }
 }
 
-fn get_sort_order(c: &char) -> i64 {
+fn get_sort_order(c: char) -> i64 {
     match c {
         'r' => 0,
         'v' => 1,
@@ -44,10 +44,10 @@ fn find_dist(c1: i64, c2: i64) -> i64 {
 }
 
 fn program_dist(program: &[char]) -> i64 {
-    let mut current_waypoint = get_idx(&'r');
+    let mut current_waypoint = get_idx('r');
     let mut total_dist: i64 = 0;
     for waypoint in program {
-        let waypoint = get_idx(&waypoint);
+        let waypoint = get_idx(*waypoint);
         total_dist += find_dist(current_waypoint, waypoint);
         current_waypoint = waypoint;
     }
@@ -56,11 +56,11 @@ fn program_dist(program: &[char]) -> i64 {
 
 fn main() {
     let mut program = read_program("data/day2/program.dat");
-    println!("Day 1 !\n");
+    println!("Part 1 !\n");
     let day1_total = program_dist(&program);
     println!("Total Distance: {}\n", day1_total);
-    println!("Day 2 !\n");
-    program.sort_by_key(|c| get_sort_order(c));
+    println!("Part 2 !\n");
+    program.sort_by_key(|c| get_sort_order(*c));
     let day2_total = program_dist(&program);
     println!("Total Distance: {}\n", day2_total);
 }
