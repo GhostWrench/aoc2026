@@ -3,8 +3,6 @@ use std::io::{BufRead, BufReader};
 use std::collections::{HashMap};
 use std::cmp::Reverse;
 
-/// Reads a file containing one integer per line and returns them as a Vec<i64>.
-/// Whitespace around each number (including trailing spaces) is ignored.
 fn read_ids(path: &str) -> Vec<i64> {
     let file = File::open(path).expect("failed to open input file");
     let reader = BufReader::new(file);
